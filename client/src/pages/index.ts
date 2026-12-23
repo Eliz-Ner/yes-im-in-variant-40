@@ -1,0 +1,15 @@
+export { LoginPage } from './LoginPage';
+export { RegisterPage } from './RegisterPage';
+export { ApplicationsPage } from './ApplicationsPage';
+export { ApplicationDetailPage } from './ApplicationDetailPage';
+export { ApplicationFormPage } from './ApplicationFormPage';
+export { FormsPage } from './FormsPage';
+export { FormDetailPage } from './FormDetailPage';
+export { FormFormPage } from './FormFormPage';
+export { StatusesPage } from './StatusesPage';
+export { ApprovalStagesPage } from './ApprovalStagesPage';
+export { AdminPage } from './AdminPage';
+export { ProfilePage } from './ProfilePage';
+export { NotFoundPage } from './NotFoundPage';
+export { UsersPage } from './UsersPage';
+export { EventsPage } from './EventsPage';
