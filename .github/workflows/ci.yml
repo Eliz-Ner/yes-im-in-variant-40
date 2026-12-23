@@ -32,6 +32,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Generate Prisma Client
+        run: pnpm --filter @app/server exec prisma generate
+
       - name: Run ESLint (Backend)
         run: pnpm --filter @app/server lint
 
@@ -63,6 +66,9 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma Client
+        run: pnpm --filter @app/server exec prisma generate
 
       - name: Run Unit Tests
         run: pnpm --filter @app/server test:unit:coverage
