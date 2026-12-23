@@ -1,7 +1,7 @@
 # Multi-stage build for monorepo with pnpm
 
 # Stage 1: Builder
-FROM node:20-alpine AS builder
+FROM node:26-alpine AS builder
 WORKDIR /repo
 
 # Install OpenSSL for Prisma
@@ -22,7 +22,7 @@ RUN pnpm install --frozen-lockfile \
     && pnpm --filter @app/server build
 
 # Stage 2: Production
-FROM node:20-alpine AS production
+FROM node:26-alpine AS production
 WORKDIR /repo
 
 # Install OpenSSL for Prisma and curl for healthchecks
