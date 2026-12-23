@@ -139,7 +139,6 @@ jobs:
         run: pnpm --filter @app/server test:integration
         env:
           DATABASE_URL: postgresql://test:test@localhost:5432/testdb
-          REDIS_URL: redis://localhost:6379
           JWT_ACCESS_SECRET: test-secret
           JWT_REFRESH_SECRET: test-refresh-secret
 
