@@ -75,7 +75,7 @@ jobs:
         run: pnpm --filter @app/server test:unit:coverage
 
       - name: Upload Coverage
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v6
         with:
           files: ./server/coverage/lcov.info
           fail_ci_if_error: false
