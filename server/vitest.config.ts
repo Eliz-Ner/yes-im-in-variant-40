@@ -7,6 +7,9 @@ export default defineConfig({
     setupFiles: ["./tests/setup.ts"],
     include: ["tests/**/*.test.ts"],
     exclude: ["**/node_modules/**", "**/dist/**"],
+    sequence: {
+      hooks: "list"
+    },
     pool: "forks",
     poolOptions: {
       forks: {
