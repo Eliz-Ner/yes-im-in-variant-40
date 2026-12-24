@@ -74,7 +74,7 @@ test.describe('Базовая функциональность UI', () => {
     await expect(page.locator('.header')).toBeVisible();
     
     // Проверяем, что контент загрузился
-    await expect(page.getByRole('main').or(page.locator('.page-container').or(page.locator('.page-forms')))).toBeVisible();
+    await expect(page.getByRole('main')).toBeVisible();
   });
 
   test('заголовок страницы корректный', async ({ page }) => {
