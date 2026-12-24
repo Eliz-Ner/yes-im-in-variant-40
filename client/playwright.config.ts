@@ -68,18 +68,24 @@ const config: PlaywrightTestConfig = {
     timeout: 10000,
   },
   
-  /* Run your local dev server before starting the tests */
+  /* Dev servers.
+   * In CI the backend is started by a separate workflow step (compiled build),
+   * so only the frontend is started here. Locally both are started. */
   webServer: [
-    {
-      command: 'pnpm --filter @app/server dev',
-      port: 3000,
-      reuseExistingServer: true,
-      timeout: 120000,
-      cwd: '..',
-      env: {
-        NODE_ENV: 'test',
-      },
-    },
+    ...(process.env.CI
+      ? []
+      : [
+          {
+            command: 'pnpm --filter @app/server dev',
+            port: 3000,
+            reuseExistingServer: true,
+            timeout: 120000,
+            cwd: '..',
+            env: {
+              NODE_ENV: 'test',
+            },
+          },
+        ]),
     {
       command: 'pnpm dev',
       port: 5173,

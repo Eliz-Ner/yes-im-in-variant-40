@@ -9,7 +9,6 @@ on:
 
 env:
   NODE_VERSION: '22'
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
 
@@ -207,12 +206,20 @@ jobs:
           JWT_REFRESH_SECRET: test-refresh-secret
           SERVER_HOST: 0.0.0.0
           SERVER_PORT: 3000
+          UPLOAD_DIR: /tmp/app-uploads
           CORS_ORIGIN: http://localhost:5173
           COOKIE_SECURE: 'false'
           COOKIE_SAMESITE: lax
 
       - name: Wait for Backend
-        run: pnpm dlx wait-on --timeout 60000 http://localhost:3000/health
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:3000/health; then echo; exit 0; fi
+            sleep 1
+          done
+          echo "Backend did not start. Log:"
+          cat backend.log || true
+          exit 1
 
       - name: Run E2E Tests
         run: pnpm --filter @app/web test:e2e
