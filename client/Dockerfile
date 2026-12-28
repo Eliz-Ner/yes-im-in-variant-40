@@ -1,7 +1,7 @@
 # Multi-stage build for React SPA with nginx
 
 # Stage 1: Build
-FROM node:20-alpine AS builder
+FROM node:26-alpine AS builder
 WORKDIR /repo
 RUN corepack enable
 
